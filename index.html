@@ -236,4 +236,10 @@ if (window.chrome && window.ResizeObserver && CSS.supports('backdrop-filter','ur
  still.addEventListener('change',measure);
  addEventListener('scroll',schedule,{passive:true});
 })();
+
+// Load the alternate lens only in iPhone Safari.
+if (/iPhone/.test(navigator.userAgent) && /Version\/[\d.]+.*Mobile\/.*Safari\//.test(navigator.userAgent)
+    && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) {
+ import('./iphone-lens.js').catch(() => {}); // keep the standard glass if unavailable
+}
 </script></body></html>
