@@ -50,56 +50,16 @@ section{scroll-margin-top:86px}
 #education .arrow:hover{color:#643397;transform:translate(1px,-1px)}
 @media(max-width:650px){section{scroll-margin-top:128px}#education small{padding-top:0}}
 .status{font-size:15px;color:#46616a;font-style:italic}.intro{font-size:15px;line-height:1.7;color:#425761;margin:8px 0 0}.intro p{font-size:inherit;margin:0 0 8px}.intro p:last-child{margin:0}.intro a{white-space:nowrap}
-/* Two offset spectra on the bevel, leaving the clear lens untouched. */
-@supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
- header::before,header::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  padding:1px;z-index:-1;
-  -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
-  mask-composite:exclude
- }
- header::before{
-  background:
-   linear-gradient(110deg,#7354df,#4ecffb 4%,#49e7ba 8%,#ffcf64 11%,#ff86ba 14%,#b087ef 19%,
-   #dae9ff 24%,#87e9df 31%,#45c9ec 37%,#a78afa 41%,#ff8eb3 45%,#ffd477 47%,#e8f3df 52%,
-   #92dfcb 60%,#b599ff 65%,#fa73b8 71%,#ffb07e 73%,#ffe881 76%,#53dfc3 81%,#79c3fd 87%,
-   #e2c7f6 91%,#fa76bc 96%,#ffcb5b) top/100% 50% no-repeat,
-   linear-gradient(78deg,#6d63eb,#ff81ba 5%,#ffb470 8%,#ffdf7e 11%,#60dba7 15%,#69d2ed 21%,
-   #c3a0f5 28%,#fdaec7 34%,#fbdead 39%,#aae8da 46%,#5ac9ec 51%,#8b77eb 55%,#ff74bc 59%,
-   #ffc584 64%,#9ee4b3 69%,#e7f4fe 75%,#8899f5 83%,#fba6cc 87%,#fbe28e 90%,#69e3b4 94%,#36bada 98%,#ffcb5b) bottom/100% 50% no-repeat;
-  opacity:.85
- }
- header::after{
-  inset:1px;padding:3px;
-  background:
-   radial-gradient(ellipse 90px 55% at left 17%,#ff85c8a6,transparent),
-   radial-gradient(ellipse 114px 65% at left 78%,#55efcabe,transparent),
-   radial-gradient(ellipse 92px 67% at right 24%,#63ebd4bb,transparent),
-   radial-gradient(ellipse 100px 50% at right 85%,#bc80ffaa,transparent),
-   linear-gradient(115deg,#a768ff50,#40e4e64f 12%,#fff9 16%,#ff9dcc4d 21%,transparent 30%,#8ceeab63 35%,
-    #7edbff4d 39%,#fff8 43%,#ab7aff52 48%,#ff9dbe48 53%,transparent 58%,#ffdc7059 65%,#67ebc35e 71%,
-    #fff8 74%,#9f8fff5e 79%,transparent 87%,#ff86b74f 94%,#ffdc7470) center/118% 100%;
-  box-shadow:inset 0 0 0 1px #ffffff89
- }
-}
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:scroll()){
-  header::after{
-   animation:prism-glint linear both;animation-timeline:scroll(root)
-  }
-  @keyframes prism-glint{
-   from{background-position:0 0,0 0,0 0,0 0,50% 50%}
-   to{background-position:0 0,0 0,0 0,0 0,95% 50%}
-  }
- }
+/* Only the rim catches colour. The backdrop and links stay independent. */
+header .glints{
+ position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;
+ pointer-events:none;z-index:-1;background:transparent
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),print{
- header::before,header::after{display:none}
+ header .glints{display:none}
 }
 </style>
-<body><header id="top"><nav><a target="_blank" rel="noopener noreferrer" href="#top"><img src="avatar.png" alt="" width="52" height="52">Ching-Yen Shang</a><a href="#education">Education</a><a href="#research">Wind research</a><a href="#projects">Other work</a></nav></header><main>
+<body><header id="top"><canvas aria-hidden="true" class="glints"></canvas><nav><a target="_blank" rel="noopener noreferrer" href="#top"><img src="avatar.png" alt="" width="52" height="52">Ching-Yen Shang</a><a href="#education">Education</a><a href="#research">Wind research</a><a href="#projects">Other work</a></nav></header><main>
 <section><small>ABOUT</small><article><h1>Ching-Yen Shang</h1>
 <div class="intro">
 <p>I love exploring different fields, especially where they touch everyday life. I’m just as curious about how we use energy as I am about making a process simpler or discovering what makes something beautiful.</p>
@@ -202,4 +162,78 @@ if (window.chrome && window.ResizeObserver && CSS.supports('backdrop-filter','ur
  reduced.addEventListener('change',scheduleGlass);
  updateGlass();
 }
+
+// A moving light field on the rounded bevel, independent of the refraction map.
+(() => {
+ const layer = document.querySelector('.glints');
+ const ctx = layer.getContext('2d');
+ if (!ctx || !window.ResizeObserver) return;
+ const still = matchMedia('(prefers-reduced-motion:reduce)');
+ const {sin, cos, min, max, hypot} = Math;
+ let surface, rim, frame, phase = 0;
+ function measure(){
+  const w = layer.clientWidth, h = layer.clientHeight;
+  if (!w || !h) { surface = null; return; }
+  const scale = min(devicePixelRatio, 1.5);
+  const W = layer.width = Math.round(w*scale);
+  const H = layer.height = Math.round(h*scale);
+  surface = ctx.createImageData(W,H);
+  const samples = [];
+  // Cache depth and orientation only for pixels near the curved surface.
+  const r = H/2, band = 11*scale;
+  for(let y=0; y<H; y++){
+   const dy = y+.5-r;
+   for(let x=0; x<W; x++){
+    if(Math.abs(dy)<r-band && x>=r && x<W-r){ x=Math.ceil(W-r)-1; continue; }
+    const dx = x+.5-min(W-r,max(r,x+.5));
+    const distance = hypot(dx,dy);
+    const depth = (r-distance)/scale;
+    if(depth<0 || depth>=11) continue;
+    samples.push(4*(y*W+x),x/W,depth,dx/distance,dy/distance);
+   }
+  }
+  rim = new Float32Array(samples);
+  phase = target();
+  render(phase);
+ }
+ function render(t){
+  const pixels = surface.data;
+  const tilt = sin(t*.71), sweep = sin(t*.43), travel = 3.7*sin(t*.36);
+  for(let i=0;i<rim.length;i+=5){
+   const j=rim[i], u=rim[i+1], d=rim[i+2], nx=rim[i+3], ny=rim[i+4];
+   // Highlights travel in opposite directions on the two faces of the lens.
+   const a = 13*u + ny*(1.5+travel) + nx*(2+tilt) + .85*sin(7*u-t*.61);
+   const b = 21*u - .8*t + 2*ny + 2.7*nx + sweep;
+   const glow = (.5+.5*cos(a))**2;
+   const flare = (.5+.5*sin(b))**4;
+   const light = min(1,.045+.83*glow+.7*flare);
+   const width = 4 + 5*glow + 2*flare;
+   const falloff = max(0,1-d/width);
+   if(!falloff){pixels[j+3]=0;continue}
+   const hue = 18*u + t*1.65 + 2.7*sin(a*.78+t*.34) + ny*2 + nx*3 + d*(.46+.22*tilt);
+   const glint = max(0,1-Math.abs(d-1.9-1.1*sin(b+t)))**2;
+   const sat = 88*(1-.9*glint);
+   pixels[j]   = 255-sat*(1-cos(hue));
+   pixels[j+1] = 255-sat*(1-cos(hue-2.0944));
+   pixels[j+2] = 255-sat*(1-cos(hue+2.0944));
+   pixels[j+3] = 210*light*falloff**1.55;
+  }
+  ctx.putImageData(surface,0,0);
+ }
+ function target(){return still.matches ? 0 : max(0,scrollY)/200}
+ function tick(){
+  frame=0;
+  if(!surface)return;
+  const delta=target()-phase;
+  phase+=Math.abs(delta)<.003 || Math.abs(delta)>2 ? delta : delta*.32;
+  render(phase);
+  if(Math.abs(delta)>=.003) schedule();
+ }
+ function schedule(){
+  if(!frame && surface && !still.matches) frame=requestAnimationFrame(tick);
+ }
+ new ResizeObserver(measure).observe(layer);
+ still.addEventListener('change',measure);
+ addEventListener('scroll',schedule,{passive:true});
+})();
 </script></body></html>
