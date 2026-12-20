@@ -50,7 +50,7 @@ section{scroll-margin-top:86px}
 #education .arrow:hover{color:#643397;transform:translate(1px,-1px)}
 @media(max-width:650px){section{scroll-margin-top:128px}#education small{padding-top:0}}
 .status{font-size:15px;color:#46616a;font-style:italic}.intro{font-size:15px;line-height:1.7;color:#425761;margin:8px 0 0}.intro p{font-size:inherit;margin:0 0 8px}.intro p:last-child{margin:0}.intro a{white-space:nowrap}
-/* Clip the spectral glints to the rim. No tint over the lens. */
+/* Two offset spectra on the bevel, leaving the clear lens untouched. */
 @supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
  header::before,header::after{
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
@@ -62,21 +62,37 @@ section{scroll-margin-top:86px}
  }
  header::before{
   background:
-   linear-gradient(107deg,#86dacc80,#bca3ea61 6%,#e699bf3d 10%,transparent 16%,
-    transparent 26%,#65c9c74a 34%,#9f9ce848 38%,#e793c036 41%,transparent 47%,
-    transparent 63%,#e2bd6450 69%,#7adbbb52 73%,transparent 80%,
-    #9dbef129 88%,#ba99ed6b 96%,#76cebd75) top/100% 50% no-repeat,
-   linear-gradient(80deg,#c198e67a,#ed93b153 4%,#e1bd6836 9%,transparent 14%,
-    #8bdcca40 19%,transparent 28%,transparent 48%,#a99bec42 56%,
-    #73d4de63 61%,#95e5af36 65%,transparent 71%,transparent 83%,#f4a0b950 92%,#91b3ed7a) bottom/100% 50% no-repeat
+   linear-gradient(110deg,#7354df,#4ecffb 4%,#49e7ba 8%,#ffcf64 11%,#ff86ba 14%,#b087ef 19%,
+   #dae9ff 24%,#87e9df 31%,#45c9ec 37%,#a78afa 41%,#ff8eb3 45%,#ffd477 47%,#e8f3df 52%,
+   #92dfcb 60%,#b599ff 65%,#fa73b8 71%,#ffb07e 73%,#ffe881 76%,#53dfc3 81%,#79c3fd 87%,
+   #e2c7f6 91%,#fa76bc 96%,#ffcb5b) top/100% 50% no-repeat,
+   linear-gradient(78deg,#6d63eb,#ff81ba 5%,#ffb470 8%,#ffdf7e 11%,#60dba7 15%,#69d2ed 21%,
+   #c3a0f5 28%,#fdaec7 34%,#fbdead 39%,#aae8da 46%,#5ac9ec 51%,#8b77eb 55%,#ff74bc 59%,
+   #ffc584 64%,#9ee4b3 69%,#e7f4fe 75%,#8899f5 83%,#fba6cc 87%,#fbe28e 90%,#69e3b4 94%,#36bada 98%,#ffcb5b) bottom/100% 50% no-repeat;
+  opacity:.85
  }
  header::after{
-  inset:1px;padding:2px;
+  inset:1px;padding:3px;
   background:
-   radial-gradient(ellipse 80px 55% at 0 24%,#93eace57,transparent),
-   radial-gradient(ellipse 62px 60% at 0 80%,#8abadc49,transparent),
-   radial-gradient(ellipse 95px 60% at 100% 15%,#faa6c445,transparent),
-   radial-gradient(ellipse 78px 60% at 100% 82%,#a3edc64d,transparent)
+   radial-gradient(ellipse 90px 55% at left 17%,#ff85c8a6,transparent),
+   radial-gradient(ellipse 114px 65% at left 78%,#55efcabe,transparent),
+   radial-gradient(ellipse 92px 67% at right 24%,#63ebd4bb,transparent),
+   radial-gradient(ellipse 100px 50% at right 85%,#bc80ffaa,transparent),
+   linear-gradient(115deg,#a768ff50,#40e4e64f 12%,#fff9 16%,#ff9dcc4d 21%,transparent 30%,#8ceeab63 35%,
+    #7edbff4d 39%,#fff8 43%,#ab7aff52 48%,#ff9dbe48 53%,transparent 58%,#ffdc7059 65%,#67ebc35e 71%,
+    #fff8 74%,#9f8fff5e 79%,transparent 87%,#ff86b74f 94%,#ffdc7470) center/118% 100%;
+  box-shadow:inset 0 0 0 1px #ffffff89
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:scroll()){
+  header::after{
+   animation:prism-glint linear both;animation-timeline:scroll(root)
+  }
+  @keyframes prism-glint{
+   from{background-position:0 0,0 0,0 0,0 0,50% 50%}
+   to{background-position:0 0,0 0,0 0,0 0,95% 50%}
+  }
  }
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),print{
