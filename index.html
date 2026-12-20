@@ -50,43 +50,33 @@ section{scroll-margin-top:86px}
 #education .arrow:hover{color:#643397;transform:translate(1px,-1px)}
 @media(max-width:650px){section{scroll-margin-top:128px}#education small{padding-top:0}}
 .status{font-size:15px;color:#46616a;font-style:italic}.intro{font-size:15px;line-height:1.7;color:#425761;margin:8px 0 0}.intro p{font-size:inherit;margin:0 0 8px}.intro p:last-child{margin:0}.intro a{white-space:nowrap}
-/* Iridescent film sits above the glass and below the links. */
-header::before,header::after{
- content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;pointer-events:none
-}
-header::before{
- background:
-  radial-gradient(ellipse 19% 150% at 9% 107%,#ffab7169,transparent 75%),
-  radial-gradient(ellipse 16% 175% at 42% -46%,#ffdf7885,transparent 78%),
-  radial-gradient(ellipse 17% 210% at 76% 145%,#78ffe377,transparent 74%),
-  linear-gradient(122deg,#d1569d59 2%,#ffa8d867 11%,#e5b3ec5c 14%,#9acfe462 17%,
-   #7affda57 22%,#b8b2ed70 27%,#f292c66b 32%,#df579974 36%,#eba9b455 41%,
-   #ffe29b59 44%,#a3eed860 47%,#aea4e878 52%,#ef92c36b 58%,#f7acbb6e 63%,
-   #f9db8a65 66%,#a0eed873 70%,#d5bfef78 77%,#e970b064 84%,#ffd39659 90%,#a1e9ee76 98%)
-}
-header::after{
- background:linear-gradient(124deg,
-  transparent 5%,#fff6 8%,transparent 8.4%,transparent 16%,#be87b72e 17%,#fff9 17.3%,#fff2 18.5%,
-  transparent 21%,#bdb5ee44 23%,#fff9 23.4%,#fff4 24%,transparent 26%,
-  transparent 34%,#ffef9861 36%,#fff7 36.4%,transparent 37.3%,transparent 44%,
-  #d98ac04a 45%,#80508730 46.2%,#fffd 46.45%,#fff8 47.6%,#a8c0d940 47.8%,
-  #fff9 48.1%,transparent 49%,#8cffe959 51%,#fffa 51.65%,#fff2 52%,transparent 55%,
-  #fa97c24a 58%,#fff8 59%,transparent 59.5%,transparent 68%,#fff8 69.5%,#beb3ff45 70%,
-  #faffff 70.3%,transparent 71.6%,transparent 80%,#fff9 83%,#eb96bd33 83.3%,transparent 86%,
-  transparent 91%,#fffa 93%,transparent 93.4%);
- background-size:120% 100%;background-position:50% 0;opacity:.75
-}
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:scroll()){
-  header::before,header::after{
-   animation:film-tint linear both;animation-timeline:scroll(root);animation-range:0px 140px
-  }
-  header::after{
-   animation-name:film-tint,foil-shift;animation-range:0px 140px,normal;
-   --start:.75;--end:.48
-  }
-  @keyframes film-tint{from{opacity:var(--start,1)}to{opacity:var(--end,.62)}}
-  @keyframes foil-shift{from{background-position:20% 0}to{background-position:80% 0}}
+/* Clip the spectral glints to the rim. No tint over the lens. */
+@supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
+ header::before,header::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  padding:1px;z-index:-1;
+  -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude
+ }
+ header::before{
+  background:
+   linear-gradient(107deg,#86dacc80,#bca3ea61 6%,#e699bf3d 10%,transparent 16%,
+    transparent 26%,#65c9c74a 34%,#9f9ce848 38%,#e793c036 41%,transparent 47%,
+    transparent 63%,#e2bd6450 69%,#7adbbb52 73%,transparent 80%,
+    #9dbef129 88%,#ba99ed6b 96%,#76cebd75) top/100% 50% no-repeat,
+   linear-gradient(80deg,#c198e67a,#ed93b153 4%,#e1bd6836 9%,transparent 14%,
+    #8bdcca40 19%,transparent 28%,transparent 48%,#a99bec42 56%,
+    #73d4de63 61%,#95e5af36 65%,transparent 71%,transparent 83%,#f4a0b950 92%,#91b3ed7a) bottom/100% 50% no-repeat
+ }
+ header::after{
+  inset:1px;padding:2px;
+  background:
+   radial-gradient(ellipse 80px 55% at 0 24%,#93eace57,transparent),
+   radial-gradient(ellipse 62px 60% at 0 80%,#8abadc49,transparent),
+   radial-gradient(ellipse 95px 60% at 100% 15%,#faa6c445,transparent),
+   radial-gradient(ellipse 78px 60% at 100% 82%,#a3edc64d,transparent)
  }
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),print{
