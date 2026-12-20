@@ -17,13 +17,13 @@ figure img{display:block;width:100%;height:auto;border:1px solid #dee6e7}figure{
 body{background:white}
 header{
  position:sticky;top:6px;z-index:5;margin:6px clamp(10px,1.3vw,18px) 0;
- color:#172d37;background:rgba(255,255,255,.56);border-radius:999px;
+ color:#172d37;background:rgba(255,255,255,.08);border-radius:999px;
  box-shadow:0 0 0 1px #20344417,0 4px 12px #1327330d,0 10px 26px #13273309,
  inset 0 2px 2px #fff,inset 0 -2px 3px #24374821,inset 0 -5px 7px #fff9;
- -webkit-backdrop-filter:saturate(140%) blur(8px);backdrop-filter:saturate(140%) blur(8px)
+ -webkit-backdrop-filter:saturate(140%) blur(1px);backdrop-filter:saturate(140%) blur(1px)
 }
-header.lens{backdrop-filter:url(#refract) saturate(140%) blur(3px)}
-nav{width:auto;padding:0 clamp(14px,2.5vw,36px);font-weight:600;gap:8px;text-shadow:0 0 4px white,0 0 9px white}
+header.lens{backdrop-filter:url(#refract) saturate(140%) blur(1px)}
+nav{width:auto;padding:0 clamp(14px,2.5vw,36px);font-weight:600;gap:8px;text-shadow:0 0 2px white,0 0 3px white,0 0 5px white,0 0 9px white}
 nav a{border-radius:30px;padding:5px 15px}
 nav a:first-child{padding:0}
 nav a:hover,nav a:focus-visible{background:#1b485510;text-decoration:none}
@@ -73,7 +73,7 @@ section{scroll-margin-top:86px}
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <filter id="refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feImage id="map" width="100%" height="100%" preserveAspectRatio="none" result="lensMap"/>
-  <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+  <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="48" xChannelSelector="R" yChannelSelector="G"/>
  </filter>
 </svg>
 <script>
@@ -89,12 +89,12 @@ if(window.SVGFEImageElement && window.ResizeObserver && CSS.supports('backdrop-f
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const dx=x+.5-Math.max(r,Math.min(w-r,x+.5));
    const dy=y+.5-Math.max(r,Math.min(h-r,y+.5));
-   const d=Math.hypot(dx,dy), edge=Math.max(0,1-(r-d)/12);
+   const d=Math.hypot(dx,dy), edge=Math.max(0,1-(r-d)/14);
    const k=105*edge*edge/(d||1), i=4*(y*w+x);
    data[i]=128-dx*k;data[i+1]=128-dy*k;data[i+3]=255;
   }
   ctx.putImageData(pixels,0,0);
-  map.setAttribute('href',canvas.toDataURL());
+  map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',canvas.toDataURL());
  }
  map.addEventListener('load',()=>bar.classList.add('lens'));
  new ResizeObserver(drawLens).observe(bar);
