@@ -17,13 +17,16 @@ figure img{display:block;width:100%;height:auto;border:1px solid #dee6e7}figure{
 body{background:white}
 header{
  position:sticky;top:6px;z-index:5;margin:6px clamp(10px,1.3vw,18px) 0;
- color:#172d37;background:rgba(255,255,255,.08);border-radius:999px;
- box-shadow:0 0 0 1px #20344417,0 4px 12px #1327330d,0 10px 26px #13273309,
- inset 0 2px 2px #fff,inset 0 -2px 3px #24374821,inset 0 -5px 7px #fff9;
- -webkit-backdrop-filter:saturate(140%) blur(1px);backdrop-filter:saturate(140%) blur(1px)
+ color:#122630;background:transparent;border-radius:999px;
+ box-shadow:0 0 0 1px #132d3913,inset 0 0 0 1px #ffffff80,
+ inset 0 1.5px 0 #ffffffbc,inset 0 -1px 0 #ffffff59;
+ --finish:saturate(1.35) brightness(.98) blur(1px);
+ -webkit-backdrop-filter:var(--finish);backdrop-filter:var(--finish)
 }
-header.lens{backdrop-filter:url(#refract) saturate(140%) blur(1px)}
-nav{width:auto;padding:0 clamp(14px,2.5vw,36px);font-weight:600;gap:8px;text-shadow:0 0 2px white,0 0 3px white,0 0 5px white,0 0 9px white}
+header.lens{backdrop-filter:url(#refract) var(--finish)}
+nav{height:54px;width:auto;padding:0 clamp(14px,2.5vw,36px);font-weight:600;gap:8px;
+ text-shadow:0 0 2px white,0 0 3px white,0 0 5px white,0 0 9px white}
+nav img{width:44px;height:44px}
 nav a{border-radius:30px;padding:5px 15px}
 nav a:first-child{padding:0}
 nav a:hover,nav a:focus-visible{background:#1b485510;text-decoration:none}
@@ -34,7 +37,7 @@ section{scroll-margin-top:86px}
  nav a:first-child{width:100%;justify-content:center;font-size:18px;gap:5px}
  nav img{width:36px;height:36px}
  nav a{padding:4px clamp(4px,2vw,14px)}
- header{border-radius:32px}
+ header{border-radius:40px}
  section{scroll-margin-top:106px}
 }
 @media(max-width:360px){nav{font-size:12px;padding-inline:2px}}
@@ -70,33 +73,84 @@ section{scroll-margin-top:86px}
 <section class="visual"><small>FABRICATION</small><article><h2>Custom 3D printing and prototyping</h2><p>Since December 2024, I’ve run a small 3D printing service, taking custom orders from the initial request through printing and delivery. I produce both rapid prototypes and finished parts on Bambu A1 and JG Maker printers.</p><p>For my temporary parking sign, I designed a wider base to help keep the sign upright while driving.</p><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/zh/@OuterSky">@OuterSky on MakerWorld ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/zh/models/2459620-hand-gesture-temporary-parking-signshou-shi-ting-c#profileId-2700584"><img src="parking.webp" alt="3D-printed hand gesture parking sign">Hand Gesture Temporary Parking Sign ↗</a></figure></section>
 
 </main><footer><a target="_blank" rel="noopener noreferrer" href="#top">Back to top ↑</a>Ching-Yen Shang</footer>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
- <filter id="refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-  <feImage id="map" width="100%" height="100%" preserveAspectRatio="none" result="lensMap"/>
-  <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="48" xChannelSelector="R" yChannelSelector="G"/>
- </filter>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs>
+  <filter id="refract" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+   <feImage preserveAspectRatio="none" result="surface"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="24"/>
+   <feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="25"/>
+   <feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="26"/>
+   <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+   <feBlend in="red" in2="green" mode="screen" result="rg"/>
+   <feBlend in="rg" in2="blue" mode="screen"/>
+  </filter>
+ </defs>
 </svg>
 <script>
-// Sample farther inside the capsule near its curved rim.
-const bar=document.querySelector('header');
-if(window.SVGFEImageElement && window.ResizeObserver && CSS.supports('backdrop-filter','url(#refract)')){
- const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
- const map=document.getElementById('map');
- function drawLens(){
-  const w=canvas.width=bar.offsetWidth,h=canvas.height=bar.offsetHeight;
-  const r=Math.min(h/2,parseFloat(getComputedStyle(bar).borderTopLeftRadius));
-  const pixels=ctx.createImageData(w,h), data=pixels.data;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   const dx=x+.5-Math.max(r,Math.min(w-r,x+.5));
-   const dy=y+.5-Math.max(r,Math.min(h-r,y+.5));
-   const d=Math.hypot(dx,dy), edge=Math.max(0,1-(r-d)/14);
-   const k=105*edge*edge/(d||1), i=4*(y*w+x);
-   data[i]=128-dx*k;data[i+1]=128-dy*k;data[i+3]=255;
+// Only Blink supports SVG displacement reliably in a backdrop filter.
+// Other engines keep the same clear surface and subtle blur.
+if (window.chrome && window.ResizeObserver && CSS.supports('backdrop-filter','url(#refract)')) {
+ const header = document.querySelector('header');
+ const filter = document.getElementById('refract');
+ const image = filter.querySelector('feImage');
+ const channels = filter.querySelectorAll('feDisplacementMap');
+ const canvas = document.createElement('canvas');
+ const ctx = canvas.getContext('2d');
+ const reduced = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more)');
+ let frame, lastSize;
+ function updateGlass() {
+  const w = header.clientWidth, h = header.clientHeight;
+  if (!w || !h || !ctx || reduced.matches) return;
+  const small = w < 740;
+  const size = w + 'x' + h;
+  if (lastSize === size) return;
+  const strength = small ? 17 : 25;
+  const pad = 20;
+  const width = canvas.width = w + 2*pad;
+  const height = canvas.height = h + 2*pad;
+  const radius = Math.min(h/2, w/2, parseFloat(getComputedStyle(header).borderRadius));
+  const pixels = ctx.createImageData(width,height);
+  const rgba = pixels.data;
+  // The nearest point on the capsule's spine gives the surface normal.
+  // Keep the middle clear, then bend more steeply along the outer 18px.
+  for (let y=0; y<h; y++) {
+   const dy = y+.5-h/2;
+   for (let x=0; x<w; x++) {
+    const dx = x+.5-Math.min(w-radius,Math.max(radius,x+.5));
+    const distance = Math.hypot(dx,dy);
+    const depth = radius-distance;
+    if (depth<0) continue;
+    const rim = Math.max(0,1-depth/18);
+    const slope = distance/radius;
+    const bend = Math.min(1,.31*slope**1.3 + .88*rim*rim*(3-2*rim));
+    const lateral = (2*x+1)/w-1;
+    const curve = .48*lateral*Math.abs(lateral)**.6*(.25+.75*slope**1.5);
+    const pos = 4*((y+pad)*width+x+pad);
+    rgba[pos] = 128-127*(curve + bend*dx/(distance||1));
+    rgba[pos+1] = 128-127*bend*dy/(distance||1);
+    rgba[pos+3] = 255;
+   }
   }
   ctx.putImageData(pixels,0,0);
-  map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',canvas.toDataURL());
+  for (const node of [filter,image]) {
+   node.setAttribute('x',-pad);
+   node.setAttribute('y',-pad);
+   node.setAttribute('width',width);
+   node.setAttribute('height',height);
+  }
+  channels.forEach((node,i)=>node.setAttribute('scale',strength+i-1));
+  image.setAttribute('href',canvas.toDataURL());
+  header.classList.add('lens');
+  lastSize = size;
  }
- map.addEventListener('load',()=>bar.classList.add('lens'));
- new ResizeObserver(drawLens).observe(bar);
+ function scheduleGlass() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(updateGlass);
+ }
+ new ResizeObserver(scheduleGlass).observe(header);
+ reduced.addEventListener('change',scheduleGlass);
+ updateGlass();
 }
 </script></body></html>
