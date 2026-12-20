@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ching-Yen Shang - Engineering Resume</title>
+  <style>
+    :root {
+      --text: #111;
+      --muted: #444;
+      --rule: #222;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.28;
+      font-size: 10.5pt;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 13mm 15mm;
+      background: #fff;
+    }
+    h1 {
+      margin: 0;
+      text-align: left;
+      font-size: 18pt;
+      letter-spacing: 0.3px;
+      font-weight: 700;
+    }
+    .contact {
+      margin-top: 3px;
+      text-align: left;
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+    .contact a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+    .section {
+      margin-top: 10px;
+    }
+    .section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      border-bottom: 1.4px solid var(--rule);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+    .item {
+      margin-top: 6px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .role, .degree, .project-title {
+      font-weight: 700;
+    }
+    .date {
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 9.5pt;
+    }
+    .org, .location {
+      color: var(--muted);
+    }
+    p {
+      margin: 0;
+    }
+    ul {
+      margin: 2px 0 0 18px;
+      padding: 0;
+    }
+    li {
+      margin: 2px 0;
+      padding-left: 1px;
+    }
+    .skills p, .additional p {
+      margin: 2px 0;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @media print {
+      body {
+        background: #fff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  @media screen and (max-width:820px){.page{width:100%;box-sizing:border-box;padding:5vw;overflow-wrap:anywhere} .contact{white-space:normal}}</style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>CHING-YEN SHANG (商清姸)</h1>
+      <div class="contact">Tainan, Taiwan | <a href="mailto:eqiq3322@gmail.com">eqiq3322@gmail.com</a> | <a href="https://www.linkedin.com/in/laura-shang-share" target="_blank" rel="noopener">www.linkedin.com/in/laura-shang-share</a> | <a href="https://github.com/eqiq3322" target="_blank" rel="noopener">github.com/eqiq3322</a></div>
+    </header>
+
+    <section class="section">
+      <div class="section-title">PROFESSIONAL SUMMARY</div>
+      <p>Graduate researcher with an analytical foundation and hands-on experience solving engineering problems through data analysis, testing, software tools, and prototyping. Experienced in MATLAB and Python for large-scale data processing, quality control, signal analysis, and visualization, with practical projects in browser extensions and 3D printing. Seeking entry-level engineering roles in R&amp;D, testing, process improvement, data analysis, and software-enabled engineering.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">EDUCATION</div>
+      <div class="item">
+        <div class="row">
+          <div><span class="degree">National Cheng Kung University (NCKU)</span>, Tainan, Taiwan</div>
+          <div class="date">Aug 2026</div>
+        </div>
+        <div>M.S. in Aerospace Engineering</div>
+      </div>
+      <div class="item">
+        <div class="row">
+          <div><span class="degree">National Cheng Kung University (NCKU)</span>, Tainan, Taiwan</div>
+          <div class="date">Jan 2025</div>
+        </div>
+        <div>B.S. in Energy Engineering Program | GPA: 3.91/4.3</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">RESEARCH EXPERIENCE</div>
+      <div class="item">
+        <div class="row">
+          <div class="role">Graduate Researcher (Wind Energy &amp; Atmospheric Turbulence)</div>
+          <div class="date">Jan 2025 - Present</div>
+        </div>
+        <div class="org">National Cheng Kung University</div>
+        <ul>
+          <li>Process and perform Data Quality Control (QC) on massive meteorological datasets exceeding 10 million data points from offshore met masts near the Taiwan Strait.</li>
+          <li>Apply advanced analytical methods including Ensemble Empirical Mode Decomposition (EEMD), Wavelet Analysis, and statistical modeling to extract turbulence characteristics.</li>
+          <li>Evaluate whether wind models developed from non-Taiwan sites can accurately represent Taiwan Strait conditions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">PROJECTS &amp; HANDS-ON EXPERIENCE</div>
+      <div class="item">
+        <div class="row">
+          <div class="project-title">E-commerce Browser Extension (Chrome)</div>
+          <div class="date">Feb 2026 - Present</div>
+        </div>
+        <ul>
+          <li>Developed and published a Google Chrome extension utilizing JavaScript, HTML, and CSS, optimized for the Shopee platform to help users find items from the same store to save shipping fees.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row">
+          <div class="project-title">Interactive Wind Energy Data Dashboard</div>
+          <div class="date">Dec 2025 - Present</div>
+        </div>
+        <ul>
+          <li>Develop and maintain an interactive wind-data dashboard using Python, Pandas, and Plotly for visualizing time-series measurements, enabling zoom, multi-parameter comparison, and faster identification of abnormal periods.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row">
+          <div class="project-title">Custom 3D Printing &amp; Prototyping Services</div>
+          <div class="date">Dec 2024 - Present</div>
+        </div>
+        <ul>
+          <li>Manage an end-to-end 3D printing operation using Bambu A1 and JG Maker printers, delivering on-demand rapid prototyping and custom product manufacturing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">ADDITIONAL EXPERIENCE</div>
+      <div class="item">
+        <div class="row">
+          <div class="role">Engineering Assistant</div>
+          <div class="date">Nov 2019 - May 2020</div>
+        </div>
+        <div class="org">IMM Innovative-Medical Manufacturing Company, Miaoli, Taiwan</div>
+        <ul>
+          <li>Maintained and translated ISO and internal technical documents while assisting engineers with tasks in a medical device manufacturing environment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section skills">
+      <div class="section-title">TECHNICAL SKILLS</div>
+      <p><strong>Engineering &amp; Analysis:</strong> Data Quality Control (QC), Feature Engineering, Computer Vision (OCR), Advanced Signal Processing (EEMD, Wavelet Analysis), Fluid Mechanics, Wind Energy Fundamentals</p>
+      <p><strong>Programming &amp; Software:</strong> MATLAB, Python (Pandas, Plotly, OpenCV), SolidWorks, AutoCAD</p>
+      <p><strong>Languages:</strong> Mandarin Chinese (Native), English (IELTS 7.0, TOEIC 905, GEPT Upper-Intermediate)</p>
+    </section>
+
+    <section class="section additional">
+      <div class="section-title">ADDITIONAL INFORMATION</div>
+      <p>Open to remote, hybrid, or on-site opportunities. Open to relocation.</p>
+      <p>Familiar with English-speaking environments.</p>
+    </section>
+  </main>
+</body>
+</html>
