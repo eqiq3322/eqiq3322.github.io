@@ -34,7 +34,33 @@ section{scroll-margin-top:78px}
 #education .arrow{display:inline-block;text-decoration:none;font: bold 16px/1 Arial;padding:6px;color:#136e79}
 #education .arrow:hover{color:#643397;transform:translate(1px,-1px)}
 @media(max-width:650px){section{scroll-margin-top:128px}#education small{padding-top:0}}
-.status{font-size:15px;color:#46616a;font-style:italic}.intro{font-size:15px;line-height:1.7;color:#425761;margin:8px 0 0}.intro p{font-size:inherit;margin:0 0 8px}.intro p:last-child{margin:0}.intro a{white-space:nowrap}</style>
+.status{font-size:15px;color:#46616a;font-style:italic}.intro{font-size:15px;line-height:1.7;color:#425761;margin:8px 0 0}.intro p{font-size:inherit;margin:0 0 8px}.intro p:last-child{margin:0}.intro a{white-space:nowrap}
+/* Liquid glass */
+body{background:#d7e7f6;color:#102f40;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;background:url(glass.svg) center/cover no-repeat;z-index:-1}
+header,section,footer{
+ background:linear-gradient(118deg,#ffffff93,#ffffff60 46%,#ffffff85);
+ border:1px solid #ffffffb5;
+ box-shadow:inset 0 2px 2px #fffe,inset 1px 0 2px #fffb,inset 0 -2px 4px #ffffff83,0 12px 36px #25395515,0 2px 4px #284a6710;
+ backdrop-filter:blur(21px) saturate(133%);-webkit-backdrop-filter:blur(21px) saturate(133%);
+ border-radius:30px
+}
+header{top:14px;margin:14px auto 28px;width:min(1140px,94%);border-radius:40px;background-color:#ffffff35}
+nav{width:93%}nav a:first-child img{border-radius:50%}
+.paint,header:after{border-radius:inherit}
+main,footer{width:min(1140px,94%)}
+section{padding:36px 38px;margin-bottom:22px;scroll-margin-top:100px}
+small,time,article a,aside a,#education .arrow{color:#07535c}
+aside,.intro,.status,figcaption,footer{color:#284454}
+.entry{border-color:#ffffffb0}
+figure img{border-radius:17px;border:1px solid #fffB;box-shadow:0 5px 16px #19315d19}
+footer{margin-bottom:26px;padding:16px 38px}
+@media(max-width:1000px){section{padding:28px 24px;gap:20px}section.visual{grid-template-columns:135px 1fr 245px}}
+@media(max-width:900px){section.visual{grid-template-columns:1fr 180px}}
+@media(max-width:700px){header{top:5px;border-radius:24px;margin:6px auto 15px}nav{flex-wrap:wrap;height:auto;padding:8px 0;gap:4px 14px}nav a:first-child{width:100%}nav img{width:38px;height:38px}section,footer{border-radius:23px;padding:22px 19px;margin-bottom:15px}section{scroll-margin-top:110px}aside{border-color:#ffffffb0}}
+@media(max-width:370px){nav{gap:4px 9px;font-size:12px}h1{font-size:29px}}
+@media print{body:before,.paint{display:none}body{background:white}header,section,footer{box-shadow:none;background:white;backdrop-filter:none}header{position:static}}
+</style>
 <body><header id="top"><div class="paint" aria-hidden="true"></div><nav><a target="_blank" rel="noopener noreferrer" href="#top"><img src="avatar.png" alt="" width="52" height="52">Ching-Yen Shang</a><a href="#education">Education</a><a href="#research">Wind research</a><a href="#projects">Other work</a></nav></header><main>
 <section><small>ABOUT</small><article><h1>Ching-Yen Shang</h1>
 <div class="intro">
