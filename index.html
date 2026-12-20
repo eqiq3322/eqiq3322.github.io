@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="avatar.png"><title>Ching-Yen Shang | Projects &amp; Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202f36;font:16px/1.85 Arial,sans-serif}header{background:#102e3b;color:white}nav,main,footer{width:min(1060px,90%);margin:auto}nav{display:flex;align-items:center;gap:26px;height:64px;font-size:14px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}nav a:first-child{margin-right:auto;font:22px Georgia;display:flex;align-items:center;gap:10px}section{display:grid;grid-template-columns:155px 1fr 205px;gap:35px;padding:40px 0;border-bottom:1px solid #dce2e4}article{min-width:0}small,aside,footer{color:#576b74;font-size:14px}small{display:block;letter-spacing:1.6px;font-size:12px;font-weight:bold;color:#247676}h1,h2,h3,p{margin:0 0 12px}h1{font-size:46px;line-height:1.35;letter-spacing:2px}em{font:normal 29px Georgia;color:#62737a;letter-spacing:0}h2{font-size:27px;line-height:1.45}h3{font-size:19px;margin:18px 0 4px}p{font-size:17px}aside{align-self:center}aside b{display:block;color:#293f49}aside a{color:#176970;text-decoration:underline}figure{margin:22px 0 0}canvas{width:100%;display:block;background:#f2f7f8}label{display:flex;align-items:center;gap:14px;font-size:14px;margin-top:12px}input{flex:1;min-width:0;accent-color:#177c80}output{width:65px;color:#167276}time{font:15px Georgia;color:#217176}footer{padding:28px 0 45px}footer a{float:right}
+@media(max-width:900px){section{grid-template-columns:1fr 180px;gap:16px 25px}small{grid-column:1/-1}}
+@media(max-width:650px){section{display:block;padding:26px 0}small{margin-bottom:12px}aside{margin-top:22px;border-left:2px solid #bfd5d6;padding-left:14px}nav{gap:13px;font-size:13px}nav a:first-child{font-size:18px}h1{font-size:35px}em{font-size:21px}h2{font-size:23px}p{font-size:16px}}
+@media(max-width:520px){nav{flex-wrap:wrap;height:auto;padding:12px 0;gap:8px 20px}nav a:first-child{width:100%}label{gap:6px;font-size:12px}output{width:48px}input{width:0}small{letter-spacing:1px}}
+
+article a,details a{color:#106a70;text-decoration:underline;text-underline-offset:4px}
+h1{letter-spacing:-1px}h2{font: bold 30px/1.25 Georgia,serif}
+aside{align-self:start}aside a{display:inline-block;margin-right:10px}
+article+aside{padding-top:6px}
+.entry{border-top:1px solid #dce2e4;margin-top:24px;padding-top:4px}
+@media(max-width:650px){h1{font-size:34px}h2{font-size:25px}fieldset{padding:12px}table{font-size:12px}aside{padding-left:12px}label{padding:5px 7px}nav{gap:10px}nav a:first-child{font-size:16px}}
+figure img{display:block;width:100%;height:auto;border:1px solid #dee6e7}figure{margin:0}figcaption{font-size:13px;color:#52676f;margin-top:6px}@media(min-width:901px){section.visual{grid-template-columns:155px 1fr 300px}}@media(max-width:650px){figure{margin-top:20px}}
+body{background:white}
+header{position:sticky;top:0;z-index:5;isolation:isolate;color:#182933;
+background:linear-gradient(102deg,rgba(242,220,241,.36),rgba(201,223,224,.39) 33%,rgba(165,170,187,.41) 58%,rgba(191,221,212,.42) 80%,rgba(207,193,220,.36));
+backdrop-filter:blur(7px) saturate(145%);-webkit-backdrop-filter:blur(7px) saturate(145%);
+box-shadow:inset 0 1px 1px #fffe,inset 0 -2px 2px #ffffffc9,0 1px 0 #6a899638,0 4px 14px #2d495115}
+nav{position:relative;z-index:1;font-weight:600;text-shadow:0 1px 3px #fffc}
+.paint{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+background:radial-gradient(ellipse 38% 130% at 18% 114%,#92f2c85e,transparent 74%),radial-gradient(ellipse 33% 86% at 65% -10%,#c2ffab70,transparent 74%),radial-gradient(ellipse 26% 84% at 0 22%,#f8b9e988,transparent 81%)}
+.paint:before,.paint:after{content:"";position:absolute;inset:-40% -35%;will-change:transform}
+.paint:before{background:linear-gradient(97deg,transparent 23%,#fdb1da40 26%,#fffeee91 28%,#bba7cd52 29%,#b6f7ef9c 30%,transparent 34%,#b38cbd5c 37%,#fff8b08f 37.7%,#fffdf4ad 38%,#8dadc25c 38.6%,#b3eee659 40%,transparent 42%,#ffd7e880 44%,#a998c354 45%,#fff9bd80 46%,#b1ffdf70 47%,transparent 49%,#90acbf66 54%,#c497c65c 55%,#fbc6cc69 56%,#ffffbca3 57%,#d7ffc887 57.7%,#99bbd452 59%,transparent 62%,#c0ffcf8a 66%,#fff4b79c 67%,#b79ac559 68%,transparent 72%,#ffcee88a 76%,transparent 80%);
+transform:translateX(var(--sweep)) skewX(-5deg)}
+.paint:after{background:radial-gradient(ellipse 38% 100% at 43% -26%,transparent 82%,#d8fbf74d 89%,#fffffff2 91%,#fff5b95c 92%,#cb99d333 94%,transparent 100%),radial-gradient(ellipse 35% 85% at 71% 120%,transparent 75%,#b9ffec50 85%,#ffffffb5 90%,#c4c7f53b 94%,transparent);
+transform:translate(var(--drift),0)}
+header:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(109deg,transparent calc(var(--shine) - 14%),#fbe2ff50 calc(var(--shine) - 6%),#ffffffe0 var(--shine),#fffffc60 calc(var(--shine) + 1%),#affeef4d calc(var(--shine) + 4%),transparent calc(var(--shine) + 12%))}
+section{scroll-margin-top:78px}
+#education article h3:first-child{margin-top:0}
+#education small{padding-top:6px}
+#education .arrow{display:inline-block;text-decoration:none;font: bold 16px/1 Arial;padding:6px;color:#136e79}
+#education .arrow:hover{color:#643397;transform:translate(1px,-1px)}
+@media(max-width:650px){section{scroll-margin-top:128px}#education small{padding-top:0}}
+.status{font-size:15px;color:#46616a;font-style:italic}</style>
+<body><header id="top"><div class="paint" aria-hidden="true"></div><nav><a target="_blank" rel="noopener noreferrer" href="#top"><img src="avatar.png" alt="" width="52" height="52">Ching-Yen Shang</a><a target="_blank" rel="noopener noreferrer" href="#education">Education</a><a target="_blank" rel="noopener noreferrer" href="#research">Wind research</a><a target="_blank" rel="noopener noreferrer" href="#projects">Other work</a></nav></header><main>
+<section><small>ABOUT</small><article><h1>Ching-Yen Shang</h1></article><aside><b>Tainan, Taiwan</b><a target="_blank" rel="noopener noreferrer" href="https://github.com/eqiq3322">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/laura-shang-share/">LinkedIn ↗</a></aside></section>
+<section id="education"><small>01 / EDUCATION</small><article>
+<h3>M.S. in Aerospace Engineering&nbsp;<a class="arrow" href="https://iaa.ncku.edu.tw/" target="_blank" rel="noopener noreferrer" aria-label="Department of Aeronautics and Astronautics (opens in a new tab)" title="Department of Aeronautics and Astronautics">↗</a></h3>National Cheng Kung University · August 2026
+<h3>B.S. in Energy Engineering&nbsp;<a class="arrow" href="https://ibdpe.ncku.edu.tw/" target="_blank" rel="noopener noreferrer" aria-label="Energy Engineering Program (opens in a new tab)" title="Energy Engineering Program">↗</a></h3>National Cheng Kung University · January 2025
+</article></section>
+<section id="research"><small>02 / RESEARCH</small><article><h2>Wind energy research in the Taiwan Strait</h2><p>How well do wind models developed elsewhere describe conditions in the Taiwan Strait? At National Cheng Kung University, I worked with more than 10 million measurements from offshore meteorological masts to investigate that question.</p><p>I trained an XGBoost model to learn which wind events to select from the data. This automated a screening process that previously relied on visual inspection and manual selection.</p><p>I also used machine learning to classify complex wind observations, look for recurring patterns across events, and trace how each event evolved over time.</p>
+<h3>Master’s thesis</h3><p>Quantitative Analysis of Wind Field Characteristics and Event Classification of Sustained High-Wind Events along the Central-Western Coast of Taiwan during Northeast Monsoon Periods</p><p class="status">Manuscript submission in progress. The thesis is not yet publicly available.</p>
+<div class="entry"><h3>Weather Analysis Conference</h3><time>September 2025 · Central Weather Administration, Taiwan</time><p>I attended the conference and presented my research findings.</p></div></article><aside><b>Graduate Researcher</b>FSSL<br>Department of Aeronautics and Astronautics<br>National Cheng Kung University<br>January 2025 – August 2026<br><br><b>Research advisor</b><a target="_blank" rel="noopener noreferrer" href="https://iaa.ncku.edu.tw/p/412-1104-19992.php?Lang=zh-tw">Prof. Jiun-Jih Miau ↗</a></aside></section>
+<section class="visual" id="kline"><small>WIND DATA</small><article><h2>Wind data visualization</h2><p>I built this dashboard to inspect wind measurements at any point in the record. I can scroll through the time series to find a period of interest, zoom in, and plot several observations together.</p><p>For example, I can compare wind speed and direction at different heights, then check whether the same pattern appears during another period.</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/eqiq3322/kline_mettower_bsmi">View the project on GitHub ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="kline.png"><img src="kline.png" alt="Wind speed peaks near 25 m/s on March 24, 2016. Wind direction is shown in orange."></a><figcaption>March 2016 · Select to enlarge</figcaption></figure></section>
+<section class="visual" id="ocr"><small>DATA TOOLS</small><article><h2>Reading weather maps with OCR</h2><p>I use optical character recognition to locate high-pressure centers on East Asian weather maps and connect them to observations near Taichung Port. The interactive map shows coordinates and pressure values on hover.</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/eqiq3322/taiwansynopiccharts_OCR">Explore the map project ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="ocr.png"><img src="ocr.png" alt="Map of detected high-pressure centers across East Asia"></a><figcaption>High-pressure centers · Select to enlarge</figcaption></figure></section>
+<section class="visual" id="projects"><small>03 / OTHER WORK</small><article><h2>Shopee Same Store Finder</h2>
+<p>Which shops sell everything on my list? I built a Chrome extension that compares sellers across Shopee searches so shoppers can combine items in one order and potentially save on shipping.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/%E8%9D%A6%E7%9A%AE%E5%90%8C%E8%B3%A3%E5%A0%B4%E6%89%BE%E5%BA%97%E5%AE%B6/pnnkpbecaopobmbpecnbjblnpgndbggb">View on Chrome Web Store ↗</a>
+</article><figure><a target="_blank" rel="noopener noreferrer" href="shopee.jpg?v=2"><img src="shopee.jpg?v=2" alt="Shopee Same-Store Finder open in Chrome over a Shopee search page"></a><figcaption>Chrome extension · Select to enlarge</figcaption></figure></section>
+
+<section class="visual"><small>FABRICATION</small><article><h2>Custom 3D printing and prototyping</h2><p>Since December 2024, I’ve run a small 3D printing service, taking custom orders from the initial request through printing and delivery. I produce both rapid prototypes and finished parts on Bambu A1 and JG Maker printers.</p><p>For my temporary parking sign, I designed a wider base to help keep the sign upright while driving.</p><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/zh/@OuterSky">@OuterSky on MakerWorld ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="https://makerworld.com/zh/models/2459620-hand-gesture-temporary-parking-signshou-shi-ting-c#profileId-2700584"><img src="parking.webp" alt="3D-printed hand gesture parking sign">Hand Gesture Temporary Parking Sign ↗</a></figure></section>
+
+</main><footer><a target="_blank" rel="noopener noreferrer" href="#top">Back to top ↑</a>Ching-Yen Shang</footer>
+<script>
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false;
+function paint(){
+ queued=false;
+ const range=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const progress=motion.matches?0:Math.min(1,Math.max(0,scrollY/range));
+ const root=document.documentElement.style;
+ root.setProperty('--sweep',progress*innerWidth*.13+'px');
+ root.setProperty('--drift',progress*innerWidth*.22+'px');
+ root.setProperty('--shine',22+progress*56+'%');
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',schedule);
+motion.addEventListener('change',schedule);
+addEventListener('load',schedule);
+paint();
+</script></body></html>
+
+
