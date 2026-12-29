@@ -237,6 +237,36 @@ if (window.chrome && window.ResizeObserver && CSS.supports('backdrop-filter','ur
  addEventListener('scroll',schedule,{passive:true});
 })();
 
+// Glide upward only for the two return links. Other anchors stay native.
+(() => {
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ let frame;
+ function stop(){ cancelAnimationFrame(frame); }
+ for(const type of ['wheel','pointerdown','touchstart','keydown','pagehide']){
+  window.addEventListener(type,stop,{passive:true});
+ }
+ for(const link of document.querySelectorAll('a[href="#top"]')){
+  link.addEventListener('click',event=>{
+   if(event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+      event.altKey || event.shiftKey || reduced.matches || scrollY<=0) return;
+   event.preventDefault();
+   stop();
+   const from=scrollY, start=performance.now();
+   const duration=Math.min(1850,650+from*.46);
+   function glide(now){
+    const t=reduced.matches ? 1 : Math.min(1,Math.max(0,(now-start)/duration));
+    window.scrollTo(0,from*(1+Math.cos(Math.PI*t))/2);
+    if(t<1) frame=requestAnimationFrame(glide);
+    else {
+     if(location.hash!=='#top') history.replaceState(history.state,'','#top');
+     document.querySelector('nav a[href="#top"]').focus({preventScroll:true});
+    }
+   }
+   frame=requestAnimationFrame(glide);
+  });
+ }
+})();
+
 // Load the alternate lens only in iPhone Safari.
 if (/iPhone/.test(navigator.userAgent) && /Version\/[\d.]+.*Mobile\/.*Safari\//.test(navigator.userAgent)
     && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) {
