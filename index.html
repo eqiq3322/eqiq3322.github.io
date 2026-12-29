@@ -58,6 +58,20 @@ header .glints{
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),print{
  header .glints{display:none}
 }
+#conference{scroll-margin-top:108px;line-height:1.55}
+#conference h3{line-height:1.4;margin-bottom:6px}
+#conference .session{color:#52676f;font-size:15px;margin:3px 0 17px}
+#conference .talk{border-left:3px solid #6aa6a5;padding-left:16px}
+#conference .talk b{display:block;color:#216666;font-size:14px;margin-bottom:5px}
+#conference .talk b span:before{content:"· "}
+#conference .talk a{font-weight:600}
+#conference .talk p{font-size:16px;margin:8px 0 0}
+#conference h4{margin:20px 0 8px;font-size:16px}
+#conference ul{list-style:none;margin:0 0 14px;padding:0;font-size:15px}
+#conference li{display:grid;grid-template-columns:148px 1fr;gap:10px;margin:9px 0}
+#conference li span{color:#52676f;font-size:14px;font-variant-numeric:tabular-nums}
+#conference .program{font-size:14px}
+@media(max-width:700px){#conference li{display:block;margin:12px 0}#conference li span{display:block}#conference .talk{padding-left:12px}#conference .talk b span{display:block}#conference .talk b span:before{content:none}}
 </style>
 <body><header><canvas aria-hidden="true" class="glints"></canvas><nav><a href="#top"><img src="avatar.png" alt="" width="52" height="52">Ching-Yen Shang</a><a href="#education">Education</a><a href="#research">Wind research</a><a href="#projects">Other work</a></nav></header><main>
 <section><small>ABOUT</small><article><h1>Ching-Yen Shang</h1>
@@ -71,7 +85,23 @@ header .glints{
 </article></section>
 <section id="research"><small>02 / RESEARCH</small><article><h2>Wind energy research in the Taiwan Strait</h2><p>How well do wind models developed elsewhere describe conditions in the Taiwan Strait? At National Cheng Kung University, I worked with more than 10 million measurements from offshore meteorological masts to investigate that question.</p><p>I trained an XGBoost model to learn which wind events to select from the data. This automated a screening process that previously relied on visual inspection and manual selection.</p><p>I also used machine learning to classify complex wind observations, look for recurring patterns across events, and trace how each event evolved over time.</p>
 <h3>Master’s thesis</h3><p>Quantitative Analysis of Wind Field Characteristics and Event Classification of Sustained High-Wind Events along the Central-Western Coast of Taiwan during Northeast Monsoon Periods</p><p class="status">Manuscript submission in progress. The thesis is not yet publicly available.</p>
-<div class="entry"><h3>Weather Analysis Conference</h3><time>September 2025 · Central Weather Administration, Taiwan</time><p>I attended the conference and presented my research findings.</p></div></article><aside><b>Graduate Researcher</b>FSSL<br>Department of Aeronautics and Astronautics<br>National Cheng Kung University<br>January 2025 – August 2026<br><br><b>Research advisor</b><a target="_blank" rel="noopener noreferrer" href="https://iaa.ncku.edu.tw/p/412-1104-19992.php?Lang=zh-tw">Prof. Jiun-Jih Miau ↗</a></aside></section>
+<div class="entry" id="conference">
+<h3>39th Conference on Weather Analysis and Forecasting</h3>
+<time datetime="2025-09-03">September 3, 2025 · Central Weather Administration, Taipei</time>
+<p class="session">A1 · Atmospheric Monitoring and Analysis IV · Room&nbsp;501</p>
+<div class="talk">
+<b>A1-18 · 15:45–16:00 <span>First and corresponding&nbsp;author</span></b>
+<a href="https://conf.cwa.gov.tw/media/cwa_past_conferences/114/abst_1/A1-18.pdf" target="_blank" rel="noopener noreferrer">Comparative Analysis of Offshore and Coastal Wind Direction Discrepancy During Northeast Monsoon Periods ↗</a>
+<p>I presented a comparison of wind directions at two offshore towers and one coastal tower in western Taiwan during 20 strong northeast monsoon events.</p>
+</div>
+<h4>Co-authored papers</h4>
+<ul>
+<li><span>A1-17 · 15:30–15:45</span><a href="https://conf.cwa.gov.tw/media/cwa_past_conferences/114/abst_1/A1-17.pdf" target="_blank" rel="noopener noreferrer">Estimating sea surface roughness from offshore tower data ↗</a></li>
+<li><span>A1-19 · 16:00–16:15</span><a href="https://conf.cwa.gov.tw/media/cwa_past_conferences/114/abst_1/A1-19.pdf" target="_blank" rel="noopener noreferrer">Applying viscous flow theory to Doppler lidar data ↗</a></li>
+<li><span>A1-20 · 16:15–16:30</span><a href="https://conf.cwa.gov.tw/media/cwa_past_conferences/114/abst_1/A1-20.pdf" target="_blank" rel="noopener noreferrer">Observing the atmospheric boundary layer at Taichung Harbor during the northeast monsoon ↗</a></li>
+</ul>
+<a class="program" href="https://conf.cwa.gov.tw/media/cwa_past_conferences/114/fulltext_main.htm" target="_blank" rel="noopener noreferrer">Full conference program ↗</a>
+</div></article><aside><b>Graduate Researcher</b>FSSL<br>Department of Aeronautics and Astronautics<br>National Cheng Kung University<br>January 2025 – August 2026<br><br><b>Research advisor</b><a target="_blank" rel="noopener noreferrer" href="https://iaa.ncku.edu.tw/p/412-1104-19992.php?Lang=zh-tw">Prof. Jiun-Jih Miau ↗</a></aside></section>
 <section class="visual" id="kline"><small>WIND DATA</small><article><h2>Wind data visualization</h2><p>I built this dashboard to inspect wind measurements at any point in the record. I can scroll through the time series to find a period of interest, zoom in, and plot several observations together.</p><p>For example, I can compare wind speed and direction at different heights, then check whether the same pattern appears during another period.</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/eqiq3322/kline_mettower_bsmi">View the project on GitHub ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="wind/" aria-label="Open Wind Explorer in a new tab"><img src="wind/preview.png" alt="Wind Explorer showing wind speed in teal and wind direction in amber at Taichung Port in March 2016."></a><figcaption><a href="wind/" target="_blank" rel="noopener noreferrer">Open Wind Explorer ↗</a></figcaption></figure></section>
 <section class="visual" id="ocr"><small>DATA TOOLS</small><article><h2>Reading weather maps with OCR</h2><p>I use optical character recognition to locate high-pressure centers on East Asian weather maps and connect them to observations near Taichung Port. Hover over a point or tap it to see coordinates, pressure and wind speed.</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/eqiq3322/taiwansynopiccharts_OCR">Explore the map project ↗</a></article><figure><a target="_blank" rel="noopener noreferrer" href="ocr/" aria-label="Open the interactive high-pressure map in a new tab"><img src="ocr.png" alt="Map of detected high-pressure centers across East Asia"></a><figcaption><a target="_blank" rel="noopener noreferrer" href="ocr/">Explore the interactive map ↗</a></figcaption></figure></section>
 <section class="visual" id="projects"><small>03 / OTHER WORK</small><article><h2>Shopee Same Store Finder</h2>
