@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-pressure centers in East Asia · Ching-Yen Shang</title>
+<link rel="icon" href="../avatar.png">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 4vw 22px;max-width:1480px;color:#18333e;font:15px/1.48 Arial,sans-serif}
+a{color:#106a70;text-underline-offset:4px}
+nav,header,.controls,.picker,.ticks,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{font-size:14px;padding:18px 0;border-bottom:1px solid #d8e3e6}
+nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+header{padding:22px 0 16px;flex-wrap:wrap}
+h1{font:700 clamp(26px,3vw,40px)/1.15 Georgia,serif;margin:0 0 6px}
+p{margin:0;color:#48636f}
+button{background:white;color:#184552;border:1px solid #bed1d6;border-radius:8px;padding:0 12px;min-height:38px;font:600 14px/1 Arial;cursor:pointer;touch-action:manipulation}
+button:hover{background:#edf7f6}
+button:focus-visible,a:focus-visible{outline:3px solid #099597;outline-offset:2px}
+.controls{gap:6px}
+.icon{min-width:38px;padding:0 6px;font-size:20px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid #d5e2e6;border-radius:16px;overflow:hidden}
+.map-wrap{min-width:0;position:relative;background:#f8fbfc}
+#map{height:clamp(430px,calc(100dvh - 260px),850px);touch-action:none}
+#target{position:absolute;width:15px;height:15px;transform:translate(-50%,-50%);border:2px solid #152e3c;box-shadow:0 0 0 1.5px white,inset 0 0 0 1px white;border-radius:50%;pointer-events:none}
+#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;background:white;padding:10px;border-radius:10px}
+aside{border-left:1px solid #d5e2e6;padding:22px;display:flex;flex-direction:column;gap:17px}
+h2{font-size:11px;letter-spacing:1.35px;color:#146b70;margin:0 0 6px;text-transform:uppercase}
+#date{font:bold 20px/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.picker{justify-content:start;gap:5px}
+.picker span{margin-right:auto;font-size:13px;color:#48636f}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;font-variant-numeric:tabular-nums}
+dt{color:#48636f;font-size:13px}
+dd{margin:2px 0 0;font-size:18px;font-weight:600}
+small{font-size:13px;font-weight:400}
+.tower{padding-top:14px;border-top:1px solid #dce5e7}
+#warning{font-size:12px;color:#865314;margin-top:7px}
+.key{margin-top:auto}
+.scale{height:8px;border-radius:4px;margin:9px 0 3px}
+.ticks,footer{color:#536d76;font-size:12px}
+footer{padding-top:14px;flex-wrap:wrap}
+.hint{font-size:14px}
+.mobile{display:none}
+@media(pointer:coarse){.mobile{display:inline}.desktop{display:none}}
+@media(max-width:800px){
+ body{padding:0 12px 18px}nav{padding:12px 0;font-size:13px}
+ header{padding:14px 2px 10px;gap:9px}h1{font-size:24px}header p{font-size:13px}
+ main{display:block}#map{height:clamp(242px,85vw,40dvh)}
+ aside{border:0;border-top:1px solid #d5e2e6;padding:12px 14px;gap:10px}
+ .selection{display:flex;align-items:center;justify-content:space-between;gap:4px}
+ .picker span{display:none}
+ #date{font-size:18px}
+ dl{gap:8px}dd{font-size:16px}
+ .tower{padding-top:8px}.hint{font-size:13px}.tower{grid-column:1/-1}aside{gap:8px}.tower h2{margin-bottom:3px}dd{margin-top:0}header{padding-top:10px}h1{font-size:22px}nav{padding:9px 0}
+ .controls{width:100%}.controls button:last-child{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<nav><a href="../#ocr">← Ching-Yen Shang</a><a href="https://github.com/eqiq3322/taiwansynopiccharts_OCR" target="_blank" rel="noopener noreferrer">OCR project ↗</a></nav>
+<header>
+ <div><h1>High-pressure centers in East Asia</h1>
+ <p>1 Oct 2024 – 30 Mar 2025 · 1,088 detections</p></div>
+ <div class="controls" aria-label="Map controls">
+  <button id="minus" class="icon" aria-label="Zoom out">−</button>
+  <button id="plus" class="icon" aria-label="Zoom in">+</button>
+  <button id="reset">Reset view</button><button id="save">Save PNG</button>
+ </div>
+</header>
+<main>
+ <div class="map-wrap"><div id="status" role="status">Loading the map…</div><div id="map" role="region" aria-label="Interactive map of detected high-pressure centers"></div><span id="target" aria-hidden="true" hidden></span></div>
+ <aside>
+  <p class="hint"><span class="desktop">Hover over a point to see its readings.</span><span class="mobile">Tap a point to see its readings below.</span> Drag to pan.</p>
+  <div class="selection">
+   <div><h2>Observation</h2><div id="date"></div></div>
+   <div class="picker"><span id="count"></span><button id="prev" class="icon" aria-label="Previous detection">‹</button><button id="next" class="icon" aria-label="Next detection">›</button></div>
+  </div>
+  <div><h2>High-pressure center</h2>
+  <dl><div><dt>Latitude</dt><dd id="lat"></dd></div><div><dt>Longitude</dt><dd id="lon"></dd></div>
+  <div style="grid-column:1/-1"><dt>Central pressure</dt><dd id="pressure"></dd></div></dl></div>
+  <div class="tower"><h2>Taichung Port · 6-hour mean</h2>
+  <dl><div><dt>Wind speed</dt><dd id="wind"></dd></div><div><dt>Tower pressure</dt><dd id="tower"></dd></div></dl>
+  <p id="warning" hidden>Unusually low tower pressure. Verify the source reading before use.</p></div>
+  <div class="key"><h2>Wind speed (m/s)</h2><div class="scale"></div><div class="ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span><span>30+</span></div></div>
+ </aside>
+</main>
+<footer><span>Surface charts · ASRAD &nbsp; / &nbsp; Tower observations · BSMI &nbsp; / &nbsp; OCR readings may contain errors.</span><a href="../ocr.png">Original figure ↗</a></footer>
+<script src="plotly-geo.min.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
