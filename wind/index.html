@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09131e">
+<title>Wind Explorer · Taichung Port | Ching-Yen Shang</title>
+<link rel="icon" href="wind.svg">
+<link rel="stylesheet" href="wind.css">
+<script src="wind.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+ <a href="../#kline" title="Back to the portfolio" class="home"><img src="wind.svg" alt="" width="34" height="34">Wind Explorer</a>
+ <nav><a href="../#kline">← Portfolio</a><a href="https://github.com/eqiq3322/kline_mettower_bsmi" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="headline"><div><div class="kicker">BSMI &nbsp; / &nbsp; METEOROLOGICAL TOWER</div><h1>Taichung Port</h1></div>
+ <div class="datebar">
+ <button id="previous" title="Previous available month" aria-label="Previous available month">‹</button>
+ <select id="month" aria-label="Observation month"></select>
+ <button id="following" title="Next available month" aria-label="Next available month">›</button>
+ <button id="csv" title="Download all displayed channels at one-minute resolution"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>CSV</button>
+ </div></div>
+ <div class="panel">
+  <div class="toolbar">
+   <div id="modes" class="modes" role="group" aria-label="Measurement group">
+    <button data-mode="wind" aria-pressed="true">Wind</button><button data-mode="met">Atmosphere</button><button data-mode="turb">Turbulence</button>
+   </div>
+   <div class="ranges" id="ranges" role="group" aria-label="Time range">
+    <button data-size="360">6H</button><button data-size="1440">1D</button><button data-size="4320">3D</button><button data-size="10080">7D</button><button data-size="0">Month</button>
+   </div>
+  </div>
+  <div class="workspace">
+   <section class="plots">
+    <div class="timebar"><span id="interval">Loading observations…</span><span class="step">1 min</span></div>
+    <div class="stage">
+     <canvas id="chart" aria-label="Time series chart"></canvas>
+     <canvas id="overlay" tabindex="0" aria-label="Use the arrow keys to inspect one minute at a time, plus or minus to zoom, and Escape to unpin"></canvas>
+     <div id="notice" role="status">Loading observations…</div>
+    </div>
+    <div class="overview"><canvas id="overview" aria-label="Monthly overview, drag to move or resize the selected interval"></canvas></div>
+    <div class="guide"><span class="mouse">Hover to inspect · Click to pin · Scroll to zoom · Drag to pan</span><span class="touch">Tap to inspect · Swipe horizontally to pan</span><button id="reset">Reset view ↺</button></div>
+   </section>
+   <aside>
+    <div class="inspect"><span class="kicker">INSPECTOR</span><button id="pin" aria-pressed="false" title="Lock the selected time">Pin</button></div>
+    <div id="timestamp"></div>
+    <div id="channels"></div>
+    <div class="summary">
+     <div class="kicker" id="statsTitle"></div>
+     <div id="stats"></div>
+     <span id="coverage"></span>
+    </div>
+   </aside>
+  </div>
+ </div>
+ <footer>
+  <div>BSMI tower · Taiwan<span class="divider"> / </span>Mar 2016 – Mar 2025</div>
+  <details><summary>Data &amp; methods</summary>
+   <p>Source: <a href="https://github.com/eqiq3322/kline_mettower_bsmi/tree/0f674658ea23cf59d6163811e1ebeef36e0fde66/topics/bsmikline/agg" target="_blank" rel="noopener noreferrer">BSMI minute series ↗</a>. All 108 published monthly files are available. December 2022 is absent. Some months cover only part of the month. Times follow the source files without conversion.</p>
+   <p>Sensor labels indicate height above ground. Wind direction is in degrees clockwise from north. Direction traces break at north. The four moving averages use the original WS_100 series supplied in the archive.</p>
+   <p>Wide views retain local highs and lows. The inspector and CSV use the original minute values. Summary statistics cover the visible interval, excluding missing readings. Gaps mark missing data. Unusual sensor readings are retained without correction.</p>
+  </details>
+ </footer>
+ <noscript>Enable JavaScript to use the time series viewer.</noscript>
+</main>
+</body>
+</html>
