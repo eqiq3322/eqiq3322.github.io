@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass navigation demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#13323d;background:white;font:16px/1.55 Arial,sans-serif}
+header{
+ position:sticky;top:12px;z-index:5;margin:12px 14px 0;color:#122630;border-radius:999px;
+ box-shadow:0 0 0 1px #132d3913,inset 0 0 0 1px #ffffff80,inset 0 1.5px 0 #ffffffbc,
+ inset 0 -1px 0 #ffffff59,0 4px 15px #12313b0c;
+ -webkit-backdrop-filter:var(--finish);backdrop-filter:var(--finish)
+}
+header.lens{backdrop-filter:url(#refract) var(--finish)}
+nav{height:var(--height);padding:0 23px;display:flex;align-items:center;gap:24px;
+ font-weight:600;font-size:14px;text-shadow:0 0 2px white,0 0 3px white,0 0 5px white,0 0 9px white}
+nav a{color:inherit;text-decoration:none}
+nav a:first-child{margin-right:auto;font:bold 19px Georgia;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav a:hover{text-decoration:underline}
+header .glints{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:-1}
+@media(max-width:500px){nav{padding:0 15px;gap:12px;font-size:12px}nav a:first-child{font-size:16px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),print{
+ header,header.lens{background:white;backdrop-filter:none;-webkit-backdrop-filter:none}
+ header .glints{display:none}
+}
+/* Replace these demo content styles with your own. */
+section{padding:34px 7%;scroll-margin-top:105px}
+h1,h2{font:normal clamp(32px,6vw,62px)/1.06 Georgia,serif;margin:8px 0 16px;letter-spacing:-.035em}
+p{max-width:52ch;margin:8px 0 0;color:#415d67}
+small{font:600 11px monospace;letter-spacing:2px;color:#166c70}
+main img{width:100%;height:auto;display:block}
+#about{padding-bottom:65vh}
+</style></head>
+<body id="top">
+<header><canvas aria-hidden="true" class="glints"></canvas>
+<nav><a href="#top">Fieldnotes</a><a href="#work">Work</a><a href="#about">About</a></nav></header>
+<main>
+<section><small>FIELDNOTES &nbsp; / &nbsp; 01</small><h1>Patterns in motion</h1>
+<p>Scroll to watch the glass bend each line of text. Notice how the reflected light changes along the curved edge.</p></section>
+<img alt="Layered contour lines in blue and green">
+<section id="work"><small>02 &nbsp; / &nbsp; WORK</small><h2>Following the current</h2><p>Each line traces the path of a particle through a changing field. At the surface, overlapping paths reveal a pattern of folds and ridges.</p></section>
+<section id="about"><small>03 &nbsp; / &nbsp; ABOUT</small><h2>Fieldnotes</h2><p>This example uses a sticky header and a transparent lens. You can replace the sections and navigation links with your own content.</p></section>
+</main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs>
+  <filter id="refract" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+   <feImage preserveAspectRatio="none" result="surface"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="24"/>
+   <feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="25"/>
+   <feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+   <feDisplacementMap in="SourceGraphic" in2="surface" xChannelSelector="R" yChannelSelector="G" scale="26"/>
+   <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+   <feBlend in="red" in2="green" mode="screen" result="rg"/>
+   <feBlend in="rg" in2="blue" mode="screen"/>
+  </filter>
+ </defs>
+</svg>
+
+<script>
+const options = {"brand":"Fieldnotes","bend":25,"edge":18,"split":1,"blur":1,"glow":1,"speed":1,"tint":0,"height":54};
+function applyGlass(changes){
+ Object.assign(options,changes);
+ const header=document.querySelector('header');
+ header.style.setProperty('--finish','saturate(1.35) brightness(.98) blur('+options.blur+'px)');
+ header.style.setProperty('--height',options.height+'px');
+ document.querySelector('nav a').textContent=options.brand;
+ window.dispatchEvent(new Event('glasschange'));
+}
+applyGlass({});
+// Demo illustration. Remove this block along with the image in main.
+{
+ const curves=Array.from({length:92},(_,i)=>{
+  const y=i*3.7;
+  return '<path d="M-10 '+(y+45)+' C180 '+(y-260+i*2)+' 410 '+(y+260-i*3)+' 830 '+(y-144+i*1.6)+'" />';
+ }).join('');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320"><defs><linearGradient id="sea" x2="1" y2=".6"><stop stop-color="#143e52"/><stop offset=".44" stop-color="#268f94"/><stop offset=".72" stop-color="#a0e5cf"/><stop offset="1" stop-color="#c7bcf0"/></linearGradient></defs><rect width="800" height="320" fill="url(#sea)"/><g fill="none" stroke="#f6ffff" stroke-opacity=".67" stroke-width="1.05">'+curves+'</g></svg>';
+ document.querySelector('main img').src='data:image/svg+xml,'+encodeURIComponent(svg);
+}
+// Only Blink supports SVG displacement reliably in a backdrop filter.
+// Other engines keep the same clear surface and subtle blur.
+if (window.chrome && window.ResizeObserver && CSS.supports('backdrop-filter','url(#refract)')) {
+ const header = document.querySelector('header');
+ const filter = document.getElementById('refract');
+ const image = filter.querySelector('feImage');
+ const channels = filter.querySelectorAll('feDisplacementMap');
+ const canvas = document.createElement('canvas');
+ const ctx = canvas.getContext('2d');
+ const reduced = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more)');
+ let frame, lastSize;
+ function updateGlass() {
+  const w = header.clientWidth, h = header.clientHeight;
+  if (!w || !h || !ctx || reduced.matches) return;
+  const small = w < 740;
+  const size = [w,h,options.bend,options.split,options.edge].join(':');
+  if (lastSize === size) return;
+  const strength = options.bend * (small ? .68 : 1);
+  const pad = 32;
+  const width = canvas.width = w + 2*pad;
+  const height = canvas.height = h + 2*pad;
+  const radius = Math.min(h/2, w/2, parseFloat(getComputedStyle(header).borderRadius));
+  const pixels = ctx.createImageData(width,height);
+  const rgba = pixels.data;
+  // The nearest point on the capsule's spine gives the surface normal.
+  // Keep the middle clear, then bend more steeply along the selected rim.
+  for (let y=0; y<h; y++) {
+   const dy = y+.5-h/2;
+   for (let x=0; x<w; x++) {
+    const dx = x+.5-Math.min(w-radius,Math.max(radius,x+.5));
+    const distance = Math.hypot(dx,dy);
+    const depth = radius-distance;
+    if (depth<0) continue;
+    const rim = Math.max(0,1-depth/options.edge);
+    const slope = distance/radius;
+    const bend = Math.min(1,.31*slope**1.3 + .88*rim*rim*(3-2*rim));
+    const lateral = (2*x+1)/w-1;
+    const curve = .48*lateral*Math.abs(lateral)**.6*(.25+.75*slope**1.5);
+    const pos = 4*((y+pad)*width+x+pad);
+    rgba[pos] = 128-127*(curve + bend*dx/(distance||1));
+    rgba[pos+1] = 128-127*bend*dy/(distance||1);
+    rgba[pos+3] = 255;
+   }
+  }
+  ctx.putImageData(pixels,0,0);
+  for (const node of [filter,image]) {
+   node.setAttribute('x',-pad);
+   node.setAttribute('y',-pad);
+   node.setAttribute('width',width);
+   node.setAttribute('height',height);
+  }
+  channels.forEach((node,i)=>node.setAttribute('scale',strength ? strength+(i-1)*options.split : 0));
+  image.setAttribute('href',canvas.toDataURL());
+  header.classList.add('lens');
+  lastSize = size;
+ }
+ function scheduleGlass() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(updateGlass);
+ }
+ new ResizeObserver(scheduleGlass).observe(header);
+ reduced.addEventListener('change',scheduleGlass);
+ addEventListener('glasschange',scheduleGlass);
+ updateGlass();
+}
+
+// A moving light field on the rounded bevel, independent of the refraction map.
+(() => {
+ const layer = document.querySelector('.glints');
+ const ctx = layer.getContext('2d');
+ if (!ctx || !window.ResizeObserver) return;
+ const still = matchMedia('(prefers-reduced-motion:reduce)');
+ const {sin, cos, min, max, hypot} = Math;
+ let surface, rim, frame, phase = 0;
+ function measure(){
+  const w = layer.clientWidth, h = layer.clientHeight;
+  if (!w || !h) { surface = null; return; }
+  const scale = min(devicePixelRatio, 1.5);
+  const W = layer.width = Math.round(w*scale);
+  const H = layer.height = Math.round(h*scale);
+  surface = ctx.createImageData(W,H);
+  const samples = [];
+  // Cache depth and orientation only for pixels near the curved surface.
+  const r = H/2, band = 11*scale;
+  for(let y=0; y<H; y++){
+   const dy = y+.5-r;
+   for(let x=0; x<W; x++){
+    if(Math.abs(dy)<r-band && x>=r && x<W-r){ x=Math.ceil(W-r)-1; continue; }
+    const dx = x+.5-min(W-r,max(r,x+.5));
+    const distance = hypot(dx,dy);
+    const depth = (r-distance)/scale;
+    if(depth<0 || depth>=11) continue;
+    samples.push(4*(y*W+x),x/W,depth,dx/distance,dy/distance);
+   }
+  }
+  rim = new Float32Array(samples);
+  phase = target();
+  render(phase);
+ }
+ function render(t){
+  const pixels = surface.data;
+  const tilt = sin(t*.71), sweep = sin(t*.43), travel = 3.7*sin(t*.36);
+  for(let i=0;i<rim.length;i+=5){
+   const j=rim[i], u=rim[i+1], d=rim[i+2], nx=rim[i+3], ny=rim[i+4];
+   // Highlights travel in opposite directions on the two faces of the lens.
+   const a = 13*u + ny*(1.5+travel) + nx*(2+tilt) + .85*sin(7*u-t*.61);
+   const b = 21*u - .8*t + 2*ny + 2.7*nx + sweep;
+   const glow = (.5+.5*cos(a))**2;
+   const flare = (.5+.5*sin(b))**4;
+   const light = min(1,.045+.83*glow+.7*flare);
+   const width = 4 + 5*glow + 2*flare;
+   const falloff = max(0,1-d/width);
+   if(!falloff){pixels[j+3]=0;continue}
+   const hue = options.tint*Math.PI/180 + 18*u + t*1.65 + 2.7*sin(a*.78+t*.34) + ny*2 + nx*3 + d*(.46+.22*tilt);
+   const glint = max(0,1-Math.abs(d-1.9-1.1*sin(b+t)))**2;
+   const sat = 88*(1-.9*glint);
+   pixels[j]   = 255-sat*(1-cos(hue));
+   pixels[j+1] = 255-sat*(1-cos(hue-2.0944));
+   pixels[j+2] = 255-sat*(1-cos(hue+2.0944));
+   pixels[j+3] = 210*options.glow*light*falloff**1.55;
+  }
+  ctx.putImageData(surface,0,0);
+ }
+ function target(){return still.matches ? 0 : max(0,scrollY)*options.speed/200}
+ function tick(){
+  frame=0;
+  if(!surface)return;
+  const delta=target()-phase;
+  phase+=Math.abs(delta)<.003 || Math.abs(delta)>2 ? delta : delta*.32;
+  render(phase);
+  if(Math.abs(delta)>=.003) schedule();
+ }
+ function schedule(){
+  if(!frame && surface && !still.matches) frame=requestAnimationFrame(tick);
+ }
+ addEventListener('glasschange',()=>{if(surface){phase=target();render(phase)}});
+ new ResizeObserver(measure).observe(layer);
+ still.addEventListener('change',measure);
+ addEventListener('scroll',schedule,{passive:true});
+})();
+
+if (/iPhone/.test(navigator.userAgent) && /Version\/[\d.]+.*Mobile\/.*Safari\//.test(navigator.userAgent)
+    && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) {
+// iPhone Safari cannot use the SVG displacement map as a backdrop.
+// Paint the measured lines under the bar, then magnify thin horizontal
+// slices toward its rim. The real document and navigation stay interactive.
+const bar = document.querySelector('header');
+const main = document.querySelector('main');
+const reduced = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), print');
+const lens = document.createElement('canvas');
+const sheet = document.createElement('canvas');
+const out = lens.getContext('2d');
+const ink = sheet.getContext('2d');
+lens.setAttribute('aria-hidden','true');
+lens.className = 'iphone-lens';
+lens.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;'+
+ 'background:transparent;border-radius:inherit;filter:var(--finish)';
+
+let runs = [], slices = [], width, height, scale, frame, dirty = true;
+let sheetTop, sheetLeft;
+const margin = 150;
+
+function measure() {
+ const box = bar.getBoundingClientRect();
+ width = Math.round(box.width);
+ height = Math.round(box.height);
+ scale = Math.min(2, devicePixelRatio);
+ lens.width = sheet.width = Math.round(width*scale);
+ lens.height = Math.round(height*scale);
+ sheet.height = Math.round((height+margin*2)*scale);
+ ink.setTransform(scale,0,0,scale,0,0);
+ ink.textBaseline = 'middle';
+ runs = [];
+ // Read actual line breaks after layout, including links and enlarged text.
+ const walker = document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+ const range = document.createRange();
+ let node;
+ while ((node=walker.nextNode())) {
+  if (!node.data.trim()) continue;
+  const style=getComputedStyle(node.parentElement);
+  const font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+  let line;
+  for (const word of node.data.matchAll(/\S+/gu)) {
+   range.setStart(node,word.index);
+   range.setEnd(node,word.index+word[0].length);
+   for (const rect of range.getClientRects()) {
+    if (!rect.width || !rect.height) continue;
+    const y=rect.top+scrollY;
+    if (!line || Math.abs(y-line.top)>.5) {
+     line={top:y,bottom:y+rect.height,x:rect.left+scrollX,font,color:style.color,
+      start:word.index,underline:style.textDecorationLine.includes('underline')};
+     runs.push(line);
+    }
+    line.text=node.data.slice(line.start,word.index+word[0].length).replace(/\s+/g,' ');
+    line.width=rect.right+scrollX-line.x;
+   }
+  }
+ }
+ for(const el of main.querySelectorAll('img, section, aside, .entry')) {
+  const rect=el.getBoundingClientRect(), style=getComputedStyle(el);
+  const top=rect.top+scrollY, bottom=rect.bottom+scrollY, x=rect.left+scrollX;
+  if(el.tagName==='IMG') runs.push({el,top,bottom,x,width:rect.width});
+  else {
+   if(parseFloat(style.borderLeftWidth)) runs.push({x,top,bottom,width:parseFloat(style.borderLeftWidth),color:style.borderLeftColor});
+   if(parseFloat(style.borderBottomWidth)) runs.push({x,top:bottom-1,bottom,width:rect.width,color:style.borderBottomColor});
+   if(parseFloat(style.borderTopWidth)) runs.push({x,top,bottom:top+1,width:rect.width,color:style.borderTopColor});
+  }
+ }
+ // Sample the same curved shoulder as the desktop lens. Precompute the
+ // geometry on resize, so scrolling needs no pixel readback or SVG filters.
+ slices=[];
+ const sample=y=>{
+  const edge=Math.max(0,1-Math.min(y,height-y)/options.edge);
+  const slope=2*y/height-1;
+  return y-options.bend*.34*(.31*slope*Math.abs(slope)**.3+.88*Math.sign(slope)*edge*edge*(3-2*edge));
+ };
+ for(let y=0;y<height;y++){
+  const start=sample(y), end=sample(y+1);
+  const inset=options.bend/25*(1.2+4*Math.abs(2*(y+.5)/height-1)**1.5);
+  slices.push([inset*scale, Math.min(start,end)*scale, (width-2*inset)*scale,
+   Math.max(.5,Math.abs(end-start))*scale,0,y*scale,lens.width,scale]);
+ }
+ sheetTop=undefined;
+ dirty=false;
+}
+
+// Cache a small strip above and below the lens, never a full-page bitmap.
+function paintStrip(left,top) {
+ sheetLeft=left;
+ sheetTop=top-margin;
+ ink.fillStyle='white';
+ ink.fillRect(0,0,width,height+margin*2);
+ for(const run of runs) {
+  if(run.bottom<sheetTop || run.top>sheetTop+height+margin*2) continue;
+  const x=run.x-left, y=run.top-sheetTop, h=run.bottom-run.top;
+  if(run.el) {
+   if(run.el.naturalWidth) ink.drawImage(run.el,x,y,run.width,h);
+   continue;
+  }
+  ink.fillStyle=run.color;
+  if(!run.text) {ink.fillRect(x,y,run.width,h);continue;}
+  ink.font=run.font;
+  ink.save();
+  ink.translate(x,y+h/2);
+  ink.scale(run.width/Math.max(1,ink.measureText(run.text).width),1);
+  ink.fillText(run.text,0,0);
+  ink.restore();
+  if(run.underline) ink.fillRect(x,y+h-1,run.width,1);
+ }
+}
+function draw() {
+ frame=0;
+ if(reduced.matches) {lens.remove();return;}
+ if(dirty) measure();
+ const box=bar.getBoundingClientRect();
+ const top=box.top+scrollY, left=box.left+scrollX;
+ if(sheetTop===undefined || left!==sheetLeft || top<sheetTop || top>sheetTop+margin*2) paintStrip(left,top);
+ const offset=(top-sheetTop)*scale;
+ for(const [x,y,w,h,dx,dy,dw,dh] of slices) {
+  out.drawImage(sheet,x,offset+y,w,h,dx,dy,dw,dh);
+ }
+ if(!lens.isConnected) bar.prepend(lens);
+}
+function schedule(){
+ if(!frame && !reduced.matches) frame=requestAnimationFrame(draw);
+}
+function invalidate(){
+ dirty=true;
+ if(reduced.matches) lens.remove();
+ else schedule();
+}
+if(out && ink && window.ResizeObserver){
+ const observer=new ResizeObserver(invalidate);
+ addEventListener('glasschange',invalidate);
+ observer.observe(main);
+ observer.observe(bar);
+ addEventListener('scroll',schedule,{passive:true});
+ // Safari's collapsing address bar changes viewport height on scroll.
+ // Only recompute line breaks when the observed content boxes change.
+ addEventListener('resize',schedule);
+ addEventListener('pageshow',invalidate);
+ main.addEventListener('load',invalidate,true);
+ reduced.addEventListener('change',invalidate);
+ document.fonts.ready.then(invalidate);
+ schedule();
+}
+
+}
+</script>
+</body></html>

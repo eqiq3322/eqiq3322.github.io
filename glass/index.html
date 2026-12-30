@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass Lab · Ching-Yen Shang</title>
+<link rel="icon" href="../avatar.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<main>
+<a href="../" class="back">← Ching-Yen Shang</a>
+<h1>Liquid Glass Lab</h1>
+<p class="intro">Design a transparent navigation bar. Scroll the preview to see how it bends text and catches light.</p>
+<div class="workspace">
+<div class="demo">
+<div class="window">
+<div class="strip"><span>Live preview</span><span id="mode"></span></div>
+<iframe title="Scrollable example with custom glass navigation"></iframe>
+<label class="scrub">Scroll preview <input id="scroll" type="range" min="0" max="1000" value="0"></label>
+</div>
+<div class="actions">
+<button class="primary" id="copy" disabled>Copy HTML</button>
+<button id="download" disabled>Download HTML ↓</button>
+<a href="#guide">Setup guide</a>
+</div>
+<div id="status" role="status">Loading example…</div>
+</div>
+<form>
+<fieldset disabled>
+<legend>Glass settings</legend>
+<div class="presets"><button type="button" data-preset="Original">Original</button><button type="button" data-preset="Clear">Clear</button><button type="button" data-preset="Prism">Prism</button></div>
+<label class="brand">Site name<input id="brand" maxlength="42" type="text" autocomplete="off"></label>
+<div id="sliders"></div>
+<p class="note">RGB separation is visible in Chromium. Your export includes the iPhone Safari lens too.</p>
+<button type="reset" class="reset">↺ Reset settings</button>
+</fieldset>
+</form>
+</div>
+<details id="source"><summary>View HTML source</summary>
+<textarea id="code" rows="14" readonly spellcheck="false" aria-label="Complete HTML source"></textarea>
+</details>
+<section id="guide">
+<h2>Setup guide</h2>
+<div id="instructions">
+<p>1. Copy the HTML into a new file called index.html, or download the example and open it in your browser. All styles and scripts are included. No packages or server are required.</p>
+<p>2. Replace the content inside &lt;main&gt; and remove the demo illustration script block. Edit the links in &lt;nav&gt; to match your section IDs. Set the site name and lens values in the options object.</p>
+<p>3. Keep the header, its canvas, the SVG filters and lens scripts together. Check the navigation against light and dark content. The transparent bar works best over a light page.</p>
+<p>4. Test by scrolling. Chromium bends the background through an SVG displacement map. iPhone Safari redraws simple text and images in a canvas on a white background. Complex layouts, video and embedded charts may look different. Other browsers use backdrop blur and colored highlights.</p>
+<p>5. Reduced motion keeps the highlights still. Increased contrast or reduced transparency switches to a solid background in supported browsers.</p>
+</div>
+<button id="copyGuide">Copy guide</button> <button id="saveGuide">Download guide ↓</button>
+<span role="status" id="guideStatus"></span>
+</section>
+</main>
+</body>
+</html>
